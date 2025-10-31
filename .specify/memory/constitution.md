@@ -1,8 +1,8 @@
 # Notes App Constitution
 
-**Version**: 1.0  
-**Ratification Date**: 2025-10-30  
-**Last Amended Date**: 2025-10-30
+**Version**: 1.0.1
+**Ratification Date**: 2025-10-30
+**Last Amended Date**: 2025-10-31
 
 This document outlines the core principles that guide the development, testing, and maintenance of any projects for agent.
 
