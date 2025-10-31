@@ -12,7 +12,7 @@ The development will follow an MVP-first approach, focusing on delivering core u
 
 These tasks establish the foundational project environment.
 
-- [ ] T001 Create project structure (`src/`, `tests/`)
+- [ ] T001 Create project structure based on `plan.md` (e.g., `src/components/`, `src/pages/`, `src/services/`, `src/utils/`, `tests/unit/`, `tests/integration/`)
 - [ ] T002 Set up Vite and React 19 in `src/main.tsx` and `index.html`
 - [ ] T003 Configure Tailwind CSS in `src/styles.css` and `tailwind.config.js`
 - [ ] T004 Integrate Shadcn UI components (e.g., button, dialog)
@@ -22,7 +22,7 @@ These tasks establish the foundational project environment.
 These tasks implement core services and data models that are prerequisites for all user stories.
 
 - [ ] T005 Implement localStorage service for note persistence in `src/services/localStorageService.ts`
-- [ ] T006 Create Note model and associated TypeScript types in `src/types/note.ts`
+- [ ] T006 Create Note model and associated TypeScript types in `src/types/note.ts` (Attributes: `id: string`, `title: string`, `content: string`, `createdAt: Date`, `updatedAt: Date`)
 
 ## Phase 3: User Story 1 - Create a New Note (Priority: P1)
 
@@ -62,14 +62,18 @@ These tasks implement core services and data models that are prerequisites for a
 
 ## Final Phase: Polish & Cross-Cutting Concerns
 
+- [ ] T017.1 Implement basic error handling for localStorage operations in `src/services/localStorageService.ts`
+- [ ] T017.2 Add handling for empty notes and potential data corruption scenarios
+
 These tasks focus on refining the application, ensuring quality, and addressing non-functional requirements.
 
-- [ ] T016 Refine UI/UX for optimal note-taking experience across all components
-- [ ] T017 Add basic error handling and edge case management (e.g., empty notes, localStorage errors)
+- [ ] T016 Refine UI/UX for optimal note-taking experience across all components, ensuring responsiveness and accessibility.
 - [ ] T018 Write unit tests for `localStorageService.ts`, `noteUtils.ts`, and `useAutoSave.ts` in `tests/unit/`
-- [ ] T019 Ensure all tests pass and code coverage meets requirements (minimum 80% for critical functionality)
+- [ ] T019 Ensure all tests pass and code coverage meets requirements (minimum 80% for critical functionality, focusing on CRUD operations and auto-save).
 
-## Dependencies
+## Dependencies & Non-Functional Requirements
+
+The following outlines the recommended order of user story completion:
 
 The following outlines the recommended order of user story completion:
 
