@@ -21,8 +21,8 @@ These tasks establish the foundational project environment.
 
 These tasks implement core services and data models that are prerequisites for all user stories.
 
-- [ ] T005 Implement localStorage service for note persistence in `src/services/localStorageService.ts`
-- [ ] T006 Create Note model and associated TypeScript types in `src/types/note.ts` (Attributes: `id: string`, `title: string`, `content: string`, `createdAt: Date`, `updatedAt: Date`)
+- [x] T005 Implement localStorage service for note persistence in `src/services/localStorageService.ts`
+- [x] T006 Create Note model and associated TypeScript types in `src/types/note.ts` (Attributes: `id: string`, `title: string`, `content: string`, `createdAt: Date`, `updatedAt: Date`)
 
 ## Phase 3: User Story 1 - Create a New Note (Priority: P1)
 
