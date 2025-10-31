@@ -52,7 +52,7 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ selectedNote, onUpdateNote }) =
         onChange={handleTitleChange}
       />
       <textarea
-        className="w-full h-96 p-2 border rounded dark:bg-gray-800 dark:text-white"
+        className="w-full h-64 md:h-96 p-2 border rounded dark:bg-gray-800 dark:text-white"
         placeholder="Note content"
         value={content}
         onChange={handleContentChange}

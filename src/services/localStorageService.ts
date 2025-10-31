@@ -19,9 +19,18 @@ export const localStorageService = {
 
   saveNotes(notes: Note[]): void {
     try {
-      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+      // Filter out empty notes before saving
+      const validNotes = notes.filter(note => note.title || note.content);
+      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(validNotes));
     } catch (error) {
       console.error('Error saving notes to localStorage:', error);
+      // Attempt to clear localStorage if saving fails (potential data corruption)
+      try {
+        localStorage.removeItem(NOTES_STORAGE_KEY);
+        console.warn('Cleared localStorage due to potential data corruption.');
+      } catch (clearError) {
+        console.error('Failed to clear localStorage:', clearError);
+      }
     }
   },
 

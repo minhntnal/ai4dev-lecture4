@@ -6,33 +6,18 @@ import NewNoteButton from '../components/NewNoteButton';
 import { Note } from '../types/note';
 import { generateNoteTitle } from '../utils/noteUtils';
 import useAutoSave from '../hooks/useAutoSave';
+import { localStorageService } from '../services/localStorageService'; // Import localStorageService
 
 const HomePage: React.FC = () => {
-  const [notes, setNotes] = useState<Note[]>(loadNotes);
+  const [notes, setNotes] = useState<Note[]>([]);
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
 
-  // Load notes from local storage
-  function loadNotes(): Note[] {
-    const storedNotes = localStorage.getItem('notes');
-    if (storedNotes) {
-      try {
-        const parsedNotes = JSON.parse(storedNotes).map((note: Note) => ({
-          ...note,
-          createdAt: new Date(note.createdAt),
-          updatedAt: new Date(note.updatedAt),
-        }));
-        return parsedNotes;
-      } catch (error) {
-        console.error("Failed to parse notes from localStorage:", error);
-        return [];
-      }
-    }
-    return [];
-  }
-
-  // Save notes to local storage whenever notes change
   useEffect(() => {
-    localStorage.setItem('notes', JSON.stringify(notes));
+    setNotes(localStorageService.getNotes());
+  }, []);
+
+  useEffect(() => {
+    localStorageService.saveNotes(notes);
   }, [notes]);
 
   const createNote = () => {
@@ -56,14 +41,15 @@ const HomePage: React.FC = () => {
     );
   };
 
-  const deleteNote = (id: string) => {
+  const handleDeleteNoteConfirm = (id: string) => {
     setNotes(prevNotes => prevNotes.filter((note) => note.id !== id));
-    setSelectedNoteId(null);
+    if (selectedNoteId === id) {
+      setSelectedNoteId(null);
+    }
   };
 
   const selectedNote = notes.find((note) => note.id === selectedNoteId);
 
-  // Auto-save functionality
   useAutoSave({
     note: selectedNote || null,
     onSave: (id, title, content) => {
@@ -80,7 +66,7 @@ const HomePage: React.FC = () => {
           selectedNoteId={selectedNoteId}
           onSelectNote={setSelectedNoteId}
           onCreateNote={createNote}
-          onDeleteNote={deleteNote}
+          onDeleteNote={handleDeleteNoteConfirm}
         />
         <NoteEditor selectedNote={selectedNote || null} onUpdateNote={updateNote} />
       </div>

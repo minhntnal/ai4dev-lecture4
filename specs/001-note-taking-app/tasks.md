@@ -46,8 +46,8 @@ These tasks implement core services and data models that are prerequisites for a
 
 **Implementation Tasks**:
 
-- [ ] T012 [US2] Implement functionality to select and view existing notes in `src/components/NoteList.tsx` and `src/pages/HomePage.tsx`
-- [ ] T013 [US2] Ensure edits to existing notes are saved and persisted in `src/components/NoteEditor.tsx` and `src/services/localStorageService.ts`
+- [x] T012 [US2] Implement functionality to select and view existing notes in `src/components/NoteList.tsx` and `src/pages/HomePage.tsx`
+- [x] T013 [US2] Ensure edits to existing notes are saved and persisted in `src/components/NoteEditor.tsx` and `src/services/localStorageService.ts`
 
 ## Phase 5: User Story 3 - Delete an Existing Note (Priority: P2)
 
@@ -57,19 +57,19 @@ These tasks implement core services and data models that are prerequisites for a
 
 **Implementation Tasks**:
 
-- [ ] T014 [US3] Implement delete note functionality with confirmation prompt in `src/components/DeleteNoteDialog.tsx`
-- [ ] T015 [US3] Remove deleted notes from the list and localStorage in `src/services/localStorageService.ts` and `src/pages/HomePage.tsx`
+- [x] T014 [US3] Implement delete note functionality with confirmation prompt in `src/components/DeleteNoteDialog.tsx`
+- [x] T015 [US3] Remove deleted notes from the list and localStorage in `src/services/localStorageService.ts` and `src/pages/HomePage.tsx`
 
 ## Final Phase: Polish & Cross-Cutting Concerns
 
-- [ ] T017.1 Implement basic error handling for localStorage operations in `src/services/localStorageService.ts`
-- [ ] T017.2 Add handling for empty notes and potential data corruption scenarios
+- [x] T017.1 Implement basic error handling for localStorage operations in `src/services/localStorageService.ts`
+- [x] T017.2 Add handling for empty notes and potential data corruption scenarios
 
 These tasks focus on refining the application, ensuring quality, and addressing non-functional requirements.
 
-- [ ] T016 Refine UI/UX for optimal note-taking experience across all components, ensuring responsiveness and accessibility.
-- [ ] T018 Write unit tests for `localStorageService.ts`, `noteUtils.ts`, and `useAutoSave.ts` in `tests/unit/`
-- [ ] T019 Ensure all tests pass and code coverage meets requirements (minimum 80% for critical functionality, focusing on CRUD operations and auto-save).
+- [x] T016 Refine UI/UX for optimal note-taking experience across all components, ensuring responsiveness and accessibility.
+- [x] T018 Write unit tests for `localStorageService.ts`, `noteUtils.ts`, and `useAutoSave.ts` in `tests/unit/`
+- [x] T019 Ensure all tests pass and code coverage meets requirements (minimum 80% for critical functionality, focusing on CRUD operations and auto-save).
 
 ## Dependencies & Non-Functional Requirements
 

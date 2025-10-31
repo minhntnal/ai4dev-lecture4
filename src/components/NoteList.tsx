@@ -1,5 +1,6 @@
 import React from 'react';
 import { Note } from '../types/note';
+import DeleteNoteDialog from './DeleteNoteDialog';
 
 interface NoteListProps {
   notes: Note[];
@@ -25,12 +26,13 @@ const NoteList: React.FC<NoteListProps> = ({ notes, selectedNoteId, onSelectNote
                 note.id === selectedNoteId ? 'bg-gray-200 dark:bg-gray-600' : ''
               }`}
             >
-              <div className="flex justify-between">
-                <div className="font-medium">{note.title || `Untitled Note - ${new Date(note.createdAt).toLocaleDateString()}`}</div>
-                <button onClick={(e) => {
-                    e.stopPropagation();
-                    onDeleteNote(note.id);
-                  }} className="text-red-500">Delete</button>
+              <div className="flex justify-between items-center">
+                <div className="font-medium flex-1 mr-2" title={note.title || `Untitled Note - ${new Date(note.createdAt).toLocaleDateString()}`}>
+                  {note.title || `Untitled Note - ${new Date(note.createdAt).toLocaleDateString()}`}
+                </div>
+                <DeleteNoteDialog noteTitle={note.title || 'Untitled Note'} onConfirm={() => onDeleteNote(note.id)}>
+                  <button className="text-red-500 text-sm px-2 py-1 rounded hover:bg-red-100 dark:hover:bg-red-900">Delete</button>
+                </DeleteNoteDialog>
               </div>
               <div className="text-sm text-gray-500 dark:text-gray-400">
                 Last updated: {new Date(note.updatedAt).toLocaleString()}

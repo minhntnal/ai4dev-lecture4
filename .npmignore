@@ -1,0 +1,16 @@
+# Ignore build artifacts and development files
+/node_modules
+/build
+/dist
+/out-tsc
+*.log
+.env*
+.npm
+.eslintcache
+.prettierignore
+.idea
+.vscode/*
+! .vscode/settings.json
+! .vscode/tasks.json
+! .vscode/launch.json
+! .vscode/extensions.json
