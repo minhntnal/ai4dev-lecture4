@@ -32,11 +32,11 @@ These tasks implement core services and data models that are prerequisites for a
 
 **Implementation Tasks**:
 
-- [ ] T007 [P] [US1] Implement NoteList component to display notes in `src/components/NoteList.tsx`
-- [ ] T008 [P] [US1] Implement NoteEditor component for creating and editing notes in `src/components/NoteEditor.tsx`
-- [ ] T009 [US1] Implement logic for auto-generating note titles based on content or timestamp in `src/utils/noteUtils.ts`
-- [ ] T010 [US1] Implement auto-saving functionality for notes in `src/hooks/useAutoSave.ts`
-- [ ] T011 [US1] Add "New Note" button functionality in `src/components/NewNoteButton.tsx` and integrate into `src/pages/HomePage.tsx`
+- [x] T007 [P] [US1] Implement NoteList component to display notes in `src/components/NoteList.tsx`
+- [x] T008 [P] [US1] Implement NoteEditor component for creating and editing notes in `src/components/NoteEditor.tsx`
+- [x] T009 [US1] Implement logic for auto-generating note titles based on content or timestamp in `src/utils/noteUtils.ts`
+- [x] T010 [US1] Implement auto-saving functionality for notes in `src/hooks/useAutoSave.ts`
+- [x] T011 [US1] Add "New Note" button functionality in `src/components/NewNoteButton.tsx` and integrate into `src/pages/HomePage.tsx`
 
 ## Phase 4: User Story 2 - View and Edit an Existing Note (Priority: P1)
 
