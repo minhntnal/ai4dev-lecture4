@@ -7,6 +7,16 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
+## Clarifications
+
+### Session 2025-10-31
+
+- Q: Are there different types of users or roles that will interact with the note-taking application, or is it a single user type? If multiple, please specify their roles and any distinct permissions or behaviors. → A: Single user type.
+- Q: How should the unique identifier for a note be generated? → A: Auto-generated UUID.
+- Q: What are the expected data volume or scale assumptions for the number of notes a user might create, or the total number of notes in the system? → A: Up to 100 notes per user.
+- Q: What are the specific performance targets for note creation and opening/editing, beyond the general success criteria? For example, are there latency targets for UI responsiveness under load, or throughput expectations for note saving? → A: Focus on user experience, not strict targets.
+- Q: How should the application handle potential conflicts if a user were to edit the same note concurrently (e.g., on multiple devices or browser tabs)? → A: Disable concurrent editing.
+
 ### User Story 1 - Create a New Note (Priority: P1)
 
 As a user, I want to quickly create a new note so I can capture my thoughts without delay.
@@ -61,6 +71,7 @@ As a user, I want to delete notes I no longer need so I can keep my note list or
 -   How does the system handle very long notes? (Assumption: The UI should provide a scrollable editing area and display for long notes without performance degradation.)
 -   What happens if the application loses focus or crashes while a note is being edited? (Assumption: The last automatically saved version of the note will be recovered upon reopening the application.)
 -   What happens if a user attempts to delete a note but there's a temporary network issue (if applicable)? (Assumption: The deletion should be retried or an error message displayed, and the note should remain until successfully deleted.)
+-   **Conflict Resolution**: Concurrent editing of the same note will be disabled to prevent data conflicts.
 -   What if the first line of content is used for the title, but the user later changes the first line? (Assumption: The title will be dynamically updated to reflect the new first line of content, or the user can manually override the title.)
 -   What if the user explicitly provides a title after an auto-generated title has been set? (Assumption: The user-provided title will take precedence over the auto-generated title.)
 
@@ -83,7 +94,8 @@ As a user, I want to delete notes I no longer need so I can keep my note list or
 
 ### Key Entities *(include if feature involves data)*
 
--   **Note**: Represents a single piece of user-created content. It has a unique identifier, a title (auto-generated or user-defined), content (text), and timestamps for creation and last modification.
+-   **Note**: Represents a single piece of user-created content. It has a unique identifier (auto-generated UUID), a title (auto-generated or user-defined), content (text), and timestamps for creation and last modification.
+    *   **Data Volume Assumption**: Up to 100 notes per user.
 
 ## Success Criteria *(mandatory)*
 
@@ -91,6 +103,7 @@ As a user, I want to delete notes I no longer need so I can keep my note list or
 
 -   **SC-001**: Users can create a new note and see it appear in the list within 3 seconds, 95% of the time.
 -   **SC-002**: Users can open an existing note for viewing/editing within 2 seconds, 95% of the time.
+-   **Performance**: Focus on user experience and responsiveness rather than strict, hardcoded performance targets. Ensure smooth interactions during note creation, editing, and saving.
 -   **SC-003**: The application achieves a user satisfaction score of at least 4.5 out of 5 for UI/UX design in initial user testing.
 -   **SC-004**: 99.9% of all note edits are successfully auto-saved and retrievable without data loss.
 -   **SC-005**: Auto-generated titles are relevant and descriptive for 90% of notes with content.
