@@ -1,6 +1,7 @@
 import React from 'react';
 import { Note } from '../types/note';
 import DeleteNoteDialog from './DeleteNoteDialog';
+import { Trash2 } from "lucide-react";
 
 interface NoteListProps {
   notes: Note[];
@@ -31,7 +32,7 @@ const NoteList: React.FC<NoteListProps> = ({ notes, selectedNoteId, onSelectNote
                   {note.title || `Untitled Note - ${new Date(note.createdAt).toLocaleDateString()}`}
                 </div>
                 <DeleteNoteDialog noteTitle={note.title || 'Untitled Note'} onConfirm={() => onDeleteNote(note.id)}>
-                  <button className="text-red-500 text-sm px-2 py-1 rounded hover:bg-red-100 dark:hover:bg-red-900">Delete</button>
+                  <button className="text-red-500 text-sm px-2 py-1 rounded hover:bg-red-100 dark:hover:bg-red-900"><Trash2 className="h-4 w-4" /></button>
                 </DeleteNoteDialog>
               </div>
               <div className="text-sm text-gray-500 dark:text-gray-400">
